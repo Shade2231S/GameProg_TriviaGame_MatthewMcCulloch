@@ -39,6 +39,7 @@ namespace Trivia
         static int playerscore = 0;
         static void Main(string[] args)
         {
+#region
             Console.ForegroundColor = ConsoleColor.DarkMagenta;
             Console.WriteLine("this is my Cat related trivia, here are some Questions");
             for (int i = 0; i < qwestions.Count; i++) 
@@ -94,6 +95,7 @@ namespace Trivia
                     Console.WriteLine("wrong Input: no score");                   
                 }
             }
+            #endregion
             Console.ForegroundColor = ConsoleColor.White;
             if (playerscore <= 3)
             {
@@ -119,10 +121,66 @@ namespace Trivia
             {
                 Environment.Exit(0);
             }
-            //else if (input.ToLower() == "r") 
-            //{
+            else if (input.ToLower() == "r")
+            {
+                #region
+                Console.ForegroundColor = ConsoleColor.DarkMagenta;
+                Console.WriteLine("this is my Cat related trivia, here are some Questions");
+                for (int i = 0; i < qwestions.Count; i++)
+                {
+                    Console.ForegroundColor = ConsoleColor.Blue;
+                    Console.WriteLine("Questions" + (i + 1));
+                    Console.ForegroundColor = ConsoleColor.Green;
+                    Console.WriteLine(qwestions[i]);
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+                    Console.WriteLine(answers[i]);
+                    Console.ForegroundColor = ConsoleColor.Blue;
+                    Console.Write("Plese write your answer: 1, 2, 3, 4");
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    string correctanswers = Console.ReadLine();
+                    if (string.Equals(correctanswers, "1") && corectawns[i] == 0)
+                    {
+                        playerscore++;
+                    }
+                    else if (string.Equals(correctanswers, "2") && corectawns[i] == 1)
+                    {
+                        playerscore++;
+                    }
+                    else if (string.Equals(correctanswers, "3") && corectawns[i] == 2)
+                    {
+                        playerscore++;
+                    }
+                    else if (string.Equals(correctanswers, "4") && corectawns[i] == 4)
+                    {
+                        playerscore++;
+                    }
+                    else if (string.Equals(correctanswers, "nah id win"))
+                    {
+                        Console.WriteLine("Your score is: " + playerscore + "/" + qwestions.Count + "ok you win");
+                        Console.ForegroundColor = ConsoleColor.Gray;
+                        Console.WriteLine("type 'q' to quit or r to restart(couddent get restart to work)");
+                        string inpu = Console.ReadLine();
 
-            //}
+                        if (inpu.ToLower() == "q")
+                        {
+                            Environment.Exit(0);
+                        }
+                        //else if (inpu.ToLower() == "r")
+                        //{
+
+                        //}
+                        else
+                        {
+                            Console.WriteLine("invalid input");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("wrong Input: no score");
+                    }
+                }
+                #endregion
+            }
             else
             {
                 Console.WriteLine("invalid input");
